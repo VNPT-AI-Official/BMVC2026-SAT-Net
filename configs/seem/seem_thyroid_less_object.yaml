@@ -1,0 +1,465 @@
+ADE20K:
+  DATASET:
+    DATASET: ade
+  INPUT:
+    COLOR_AUG_SSD: true
+    CROP:
+      ENABLED: true
+      SINGLE_CATEGORY_MAX_AREA: 1.0
+      SIZE: (640, 640)
+      TYPE: absolute
+    DATASET_MAPPER_NAME: mask_former_panoptic
+    FORMAT: RGB
+    MASK_FORMAT: polygon
+    MAX_SIZE_TEST: 2560
+    MAX_SIZE_TRAIN: 2560
+    MIN_SIZE_TEST: 640
+    MIN_SIZE_TRAIN: 640
+    MIN_SIZE_TRAIN_SAMPLING: choice
+    SIZE_DIVISIBILITY: 640
+ATTENTION_ARCH:
+  CROSS_ATTENTION:
+    memories:
+      spatial: true
+    queries:
+      grounding: true
+      object: true
+      spatial: true
+    tokens:
+      grounding: false
+      spatial: false
+  DUPLICATION:
+    queries:
+      grounding: queries_object
+      spatial: queries_object
+  MASKING:
+  - tokens_spatial
+  - tokens_grounding
+  QUERY_NUMBER: 3
+  SELF_ATTENTION:
+    memories:
+      spatial:
+      - memories_spatial
+    queries:
+      grounding:
+      - queries_grounding
+      - tokens_grounding
+      object:
+      - queries_object
+      spatial:
+      - queries_spatial
+      - tokens_spatial
+      - memories_spatial
+    tokens:
+      grounding:
+      - queries_grounding
+      - tokens_grounding
+      spatial:
+      - tokens_spatial
+  SPATIAL_MEMORIES: 32
+  VARIABLE:
+    memories:
+    - spatial
+    queries:
+    - object
+    - grounding
+    - spatial
+    tokens:
+    - grounding
+    - spatial
+COCO:
+  DATASET:
+    DATASET: coco
+  INPUT:
+    COLOR_AUG_SSD: false
+    CROP:
+      ENABLED: true
+    DATASET_MAPPER_NAME: coco_interactive
+    FORMAT: RGB
+    IGNORE_VALUE: 255
+    IMAGE_SIZE: 1024
+    MASK_FORMAT: polygon
+    MAX_SCALE: 2.0
+    MAX_SIZE_TEST: 1333
+    MAX_SIZE_TRAIN: 1333
+    MIN_SCALE: 0.1
+    MIN_SIZE_TEST: 800
+    MIN_SIZE_TRAIN: 800
+    MIN_SIZE_TRAIN_SAMPLING: choice
+    RANDOM_FLIP: horizontal
+    SIZE_DIVISIBILITY: 32
+CUDA: true
+DATALOADER:
+  ASPECT_RATIO_GROUPING: true
+  FILTER_EMPTY_ANNOTATIONS: false
+  LOAD_PROPOSALS: false
+  NUM_WORKERS: 8
+  SAMPLER_TRAIN: TrainingSampler
+DATASETS:
+  CLASS_CONCAT: false
+  PROPOSAL_FILES_TRAIN: []
+  SIZE_DIVISIBILITY: 32
+  TEST:
+  - thyroid_xl_test_sem_seg
+  TRAIN:
+  - thyroid_xl_train_sem_seg
+DAVIS:
+  DATALOADER:
+    ASPECT_RATIO_GROUPING: false
+    FILTER_EMPTY_ANNOTATIONS: false
+    LOAD_PROPOSALS: false
+    NUM_WORKERS: 0
+    SAMPLER_TRAIN: TrainingSampler
+  INPUT:
+    MAX_SIZE_TEST: 1333
+    MIN_SIZE_TEST: 800
+  TEST:
+    BATCH_SIZE_TOTAL: 8
+EVAL_AT_START: false
+EVAL_PER_UPDATE_NUM: 0
+FIND_UNUSED_PARAMETERS: true
+FP16: true
+GRADIENT_ACCUMULATE_STEP: 1
+INPUT:
+  PIXEL_MEAN:
+  - 123.675
+  - 116.28
+  - 103.53
+  PIXEL_STD:
+  - 58.395
+  - 57.12
+  - 57.375
+LOADER:
+  JOINT: false
+  KEY_DATASET: coco
+LOG_EVERY: 100
+LR_SCHEDULER_PARAMS: {}
+MODEL:
+  BACKBONE:
+    FOCAL:
+      DEPTHS:
+      - 2
+      - 2
+      - 18
+      - 2
+      DROP_PATH_RATE: 0.3
+      DROP_RATE: 0.0
+      EMBED_DIM: 192
+      FOCAL_LEVELS:
+      - 4
+      - 4
+      - 4
+      - 4
+      FOCAL_WINDOWS:
+      - 3
+      - 3
+      - 3
+      - 3
+      MLP_RATIO: 4.0
+      OUT_FEATURES:
+      - res2
+      - res3
+      - res4
+      - res5
+      OUT_INDICES:
+      - 0
+      - 1
+      - 2
+      - 3
+      PATCH_NORM: true
+      PATCH_SIZE: 4
+      PRETRAIN_IMG_SIZE: 224
+      SCALING_MODULATOR: true
+      USE_CHECKPOINT: false
+      USE_CONV_EMBED: true
+      USE_LAYERSCALE: true
+      USE_POSTLN: true
+      USE_POSTLN_IN_MODULATION: false
+    LOAD_PRETRAINED: false
+    NAME: focal
+    PRETRAINED: ''
+  DECODER:
+    BBOX_WEIGHT: 5.0
+    CAPTION:
+      ENABLED: false
+      PHRASE_PROB: 0.5
+      SIM_THRES: 0.95
+    CAPTION_WEIGHT: 2.0
+    CLASS_WEIGHT: 2.0
+    COST_SPATIAL:
+      CLASS_WEIGHT: 5.0
+      DICE_WEIGHT: 2.0
+      MASK_WEIGHT: 2.0
+    DEC_LAYERS: 10
+    DEEP_SUPERVISION: true
+    DETECTION: false
+    DICE_WEIGHT: 5.0
+    DIM_FEEDFORWARD: 2048
+    DROPOUT: 0.0
+    ENFORCE_INPUT_PROJ: false
+    GCLASS_WEIGHT: 0.4
+    GDICE_WEIGHT: 1.0
+    GIOU_WEIGHT: 2.0
+    GMASK_WEIGHT: 1.0
+    GROUNDING:
+      CLASS_WEIGHT: 0.5
+      ENABLED: true
+      MAX_LEN: 5
+      TEXT_WEIGHT: 2.0
+    HIDDEN_DIM: 512
+    IMPORTANCE_SAMPLE_RATIO: 0.75
+    LVIS:
+      ENABLED: true
+      THRES: 0.7
+    MASK:
+      ENABLED: true
+    MASK_WEIGHT: 5.0
+    MAX_SPATIAL_LEN:
+    - 512
+    - 512
+    - 512
+    - 512
+    NAME: seem_v1
+    NHEADS: 8
+    NO_OBJECT_WEIGHT: 0.1
+    NUM_OBJECT_QUERIES: 10
+    OCLASS_WEIGHT: 0.4
+    ODICE_WEIGHT: 1.0
+    OMASK_WEIGHT: 1.0
+    OPENIMAGE:
+      ENABLED: false
+      GROUNDING:
+        ENABLED: false
+        MAX_LEN: 5
+      NEGATIVE_SAMPLES: 5
+    OVERSAMPLE_RATIO: 3.0
+    PRE_NORM: false
+    RETRIEVAL:
+      ENABLED: false
+    SCLASS_WEIGHT: 0.4
+    SDICE_WEIGHT: 1.0
+    SIZE_DIVISIBILITY: 32
+    SMASK_WEIGHT: 1.0
+    SPATIAL:
+      ENABLED: true
+      MAX_ITER: 5
+    TEST:
+      INSTANCE_ON: true
+      OBJECT_MASK_THRESHOLD: 0.8
+      OVERLAP_THRESHOLD: 0.8
+      PANOPTIC_ON: true
+      SEMANTIC_ON: true
+      SEM_SEG_POSTPROCESSING_BEFORE_INFERENCE: false
+    TOP_CAPTION_LAYERS: 10
+    TOP_GROUNDING_LAYERS: 10
+    TOP_OPENIMAGE_LAYERS: 10
+    TOP_SPATIAL_LAYERS: 10
+    TRAIN_NUM_POINTS: 12544
+    TRANSFORMER_IN_FEATURE: multi_scale_pixel_decoder
+  DIM_PROJ: 512
+  ENCODER:
+    COMMON_STRIDE: 4
+    CONVS_DIM: 512
+    DEFORMABLE_TRANSFORMER_ENCODER_IN_FEATURES:
+    - res3
+    - res4
+    - res5
+    IGNORE_VALUE: 255
+    IN_FEATURES:
+    - res2
+    - res3
+    - res4
+    - res5
+    LOSS_WEIGHT: 1.0
+    MASK_DIM: 512
+    NAME: transformer_encoder_fpn
+    NORM: GN
+    NUM_CLASSES: 2
+    TRANSFORMER_ENC_LAYERS: 6
+  HEAD: xdecoder_head
+  IS_THYROID: true
+  KEYPOINT_ON: false
+  LOAD_PROPOSALS: false
+  MASK_ON: false
+  NAME: seem_model_v1
+  TEXT:
+    ARCH: vlpencoder
+    AUTOGRESSIVE: true
+    CONTEXT_LENGTH: 77
+    HEADS: 8
+    LAYERS: 12
+    NAME: transformer
+    TOKENIZER: clip
+    WIDTH: 512
+PIPELINE: XDecoderPipeline
+PORT: '36873'
+REF:
+  DATALOADER:
+    ASPECT_RATIO_GROUPING: false
+    FILTER_EMPTY_ANNOTATIONS: false
+    LOAD_PROPOSALS: false
+    NUM_WORKERS: 4
+    SAMPLER_TRAIN: TrainingSampler
+  INPUT:
+    FORMAT: RGB
+    MAX_SIZE_TEST: 1024
+    MIN_SIZE_TEST: 512
+    PIXEL_MEAN:
+    - 123.675
+    - 116.28
+    - 103.53
+    PIXEL_STD:
+    - 58.395
+    - 57.12
+    - 57.375
+    SPATIAL: false
+  TEST:
+    BATCH_SIZE_TOTAL: 1
+RESUME: false
+RESUME_FROM: data/output/test_new_train_prompt_less_object/seem_thyroid.yaml_conf~/run_1/00014900/default/model_state_dict.pt
+SAVE_DIR: data/output/test_new_train_prompt_less_object
+SBD:
+  DATALOADER:
+    ASPECT_RATIO_GROUPING: false
+    FILTER_EMPTY_ANNOTATIONS: false
+    LOAD_PROPOSALS: false
+    NUM_WORKERS: 0
+    SAMPLER_TRAIN: TrainingSampler
+  INPUT:
+    MAX_SIZE_TEST: 1333
+    MIN_SIZE_TEST: 800
+  TEST:
+    BATCH_SIZE_TOTAL: 1
+SOLVER:
+  BASE_LR: 0.0001
+  CLIP_GRADIENTS:
+    CLIP_TYPE: full_model
+    CLIP_VALUE: 5.0
+    ENABLED: true
+    NORM_TYPE: 2.0
+  FIX_PARAM:
+    backbone: true
+    lang_encoder: true
+    pixel_decoder: true
+  GAMMA: 0.1
+  LR_MULTIPLIER:
+    backbone: 0.1
+    lang_encoder: 0.1
+  LR_SCHEDULER_NAME: WarmupMultiStepLR
+  MAX_ITER: 1
+  MAX_NUM_EPOCHS: 50
+  OPTIMIZER: ADAMW
+  STEPS:
+  - 0.88889
+  - 0.96296
+  WARMUP_FACTOR: 1.0
+  WARMUP_ITERS: 10
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.05
+  WEIGHT_DECAY_EMBED: 0.0
+  WEIGHT_DECAY_NORM: 0.0
+STROKE_SAMPLER:
+  CANDIDATE_NAMES:
+  - Point
+  - Polygon
+  - Scribble
+  - Circle
+  CANDIDATE_PROBS:
+  - 0.25
+  - 0.25
+  - 0.25
+  - 0.25
+  CIRCLE:
+    NUM_STROKES: 5
+    STROKE_PRESET:
+    - object_like
+    - object_like_middle
+    - object_like_small
+    STROKE_PROB:
+    - 0.33
+    - 0.33
+    - 0.33
+  DILATION: 3
+  EVAL:
+    GROUNDING: false
+    IOU_ITER: 1
+    MAX_ITER: 20
+    MODE: best
+    NEGATIVE: false
+  MAX_CANDIDATE: 10
+  POINT:
+    NUM_POINTS: 20
+  POLYGON:
+    MAX_POINTS: 9
+  SCRIBBLE:
+    NUM_STROKES: 5
+    STROKE_PRESET:
+    - rand_curve
+    - rand_curve_small
+    STROKE_PROB:
+    - 0.5
+    - 0.5
+TEST:
+  AUG:
+    ENABLED: false
+  BATCH_SIZE_TOTAL: 4
+  DETECTIONS_PER_IMAGE: 100
+  IOU_TYPE:
+  - bbox
+  - segm
+  MODEL_FILE: ''
+  NAME: coco_eval
+  USE_MULTISCALE: false
+THYROID_XL:
+  INPUT:
+    COLOR_AUG_SSD: false
+    CROP:
+      ENABLED: true
+    DATASET_MAPPER_NAME: thyroid_xl_semseg
+    FORMAT: RGB
+    IGNORE_VALUE: -1
+    IMAGE_SIZE: 640
+    MASK_FORMAT: polygon
+    MAX_SCALE: 1.5
+    MAX_SIZE_TEST: 1280
+    MAX_SIZE_TRAIN: 1280
+    MIN_SCALE: 0.75
+    MIN_SIZE_TEST: 640
+    MIN_SIZE_TRAIN: 640
+    MIN_SIZE_TRAIN_SAMPLING: choice
+    RANDOM_FLIP: horizontal
+    SIZE_DIVISIBILITY: 32
+TRAIN:
+  ASPECT_RATIO_GROUPING: true
+  BATCH_SIZE_PER_GPU: 8
+  BATCH_SIZE_TOTAL: 32
+  SHUFFLE: true
+TRAINER: xdecoder
+VERBOSE: true
+VOC:
+  DATALOADER:
+    ASPECT_RATIO_GROUPING: false
+    FILTER_EMPTY_ANNOTATIONS: false
+    LOAD_PROPOSALS: false
+    NUM_WORKERS: 0
+    SAMPLER_TRAIN: TrainingSampler
+  INPUT:
+    MAX_SIZE_TEST: 1333
+    MIN_SIZE_TEST: 800
+  TEST:
+    BATCH_SIZE_TOTAL: 8
+VOS:
+  DATALOADER:
+    ASPECT_RATIO_GROUPING: false
+    FILTER_EMPTY_ANNOTATIONS: false
+    LOAD_PROPOSALS: false
+    NUM_WORKERS: 0
+    SAMPLER_TRAIN: TrainingSampler
+  INPUT:
+    MAX_SIZE_TEST: 1333
+    MIN_SIZE_TEST: 800
+  TEST:
+    BATCH_SIZE_TOTAL: 1
+WANDB: false
+WEIGHT: true
+base_path: ./
