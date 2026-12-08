@@ -775,6 +775,22 @@
                 height: 210px;
             }
         }
+        .qual-grid {
+            display: grid;
+            grid-template-columns: 88px repeat(4, minmax(120px, 1fr));
+            gap: 6px;
+            align-items: center;
+            min-width: 600px;
+        }
+        .qual-grid img {
+            width: 100%;
+            border-radius: 6px;
+            cursor: zoom-in;
+            transition: transform .2s ease;
+        }
+        .qual-grid img:hover { transform: scale(1.03); }
+        .qual-head { text-align: center; font-weight: 700; font-size: .9rem; color: var(--accent); }
+        .qual-row { font-weight: 600; font-size: .85rem; color: var(--ink); text-align: right; padding-right: 4px; }
     </style>
 </head>
 
@@ -841,7 +857,7 @@
 
             <h2 class="text-muted font-italic"
                 style="font-size: 1.45rem; font-weight: 500; max-width: 860px; margin: 0 auto 16px;">
-                <span class="lang-en d-none">One model that delineates thyroid nodules and tells benign from malignant on ultrasound</span><span class="lang-vi">Một mô hình vừa khoanh vùng nhân giáp vừa phân biệt lành tính – ác tính trên ảnh siêu âm</span>
+                <span class="lang-en d-none">One promptable model that delineates thyroid nodules and tells benign from malignant on ultrasound</span><span class="lang-vi">Một mô hình phân đoạn theo prompt vừa khoanh vùng nhân giáp vừa phân biệt lành tính – ác tính trên ảnh siêu âm</span>
             </h2>
 
             <!-- Venue Badge -->
@@ -855,29 +871,49 @@
 
             <!-- Authors list -->
             <div class="my-3 font-weight-normal" style="font-size: 1.12rem; line-height: 2;">
-                <span class="author-link">VNPT AI</span>
+                <span class="author-link">Hung Duong Viet<sup>1,3</sup></span> &nbsp;•&nbsp;
+                <span class="author-link">Nguyen Minh Chau<sup>3</sup></span> &nbsp;•&nbsp;
+                <span class="author-link">Hao Pham Duc<sup>1,3</sup></span> &nbsp;•&nbsp;
+                <span class="author-link">Duong Phan Huong<sup>2</sup></span> &nbsp;•&nbsp;
+                <span class="author-link">Sang Dinh Viet<sup>3</sup></span> &nbsp;•&nbsp;
+                <span class="author-link">Cuong Nguyen Tien<sup>1</sup></span>
             </div>
 
             <!-- Affiliations -->
             <div class="mb-4 text-muted" style="font-size: 0.95rem; line-height: 1.6;">
                 <div>
-                    <span class="lang-en d-none">Author list will be updated with the camera-ready paper.</span><span class="lang-vi">Danh sách tác giả sẽ được cập nhật theo bản chính thức.</span>
+                    <strong><sup>1</sup></strong>
+                    <span class="lang-en d-none">VNPT AI, VNPT Group, Hanoi, Vietnam</span><span class="lang-vi">VNPT AI, Tập đoàn Bưu chính Viễn thông Việt Nam, Hà Nội</span>
+                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                    <strong><sup>2</sup></strong>
+                    <span class="lang-en d-none">National Hospital of Endocrinology, Hanoi, Vietnam</span><span class="lang-vi">Bệnh viện Nội tiết Trung ương, Hà Nội</span>
+                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                    <strong><sup>3</sup></strong>
+                    <span class="lang-en d-none">Hanoi University of Science and Technology (HUST), Vietnam</span><span class="lang-vi">Đại học Bách khoa Hà Nội (HUST)</span>
                 </div>
             </div>
 
             <!-- Action Buttons -->
             <div class="d-flex justify-content-center flex-wrap mb-4">
-                <a class="action-btn" href="https://bmvc2026.bmva.org/programme/accepted_papers/" target="_blank" rel="noopener">
-                    <i class="fa-solid fa-list-check text-primary"></i>
-                    <span class="lang-en d-none">BMVC 2026 Accepted Papers</span><span class="lang-vi">Danh sách bài BMVC 2026</span>
+                <a class="action-btn" href="https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00081.pdf" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-book-open text-primary"></i>
+                    <span class="lang-en d-none">BMVC 2026 Paper</span><span class="lang-vi">Bài báo BMVC 2026</span>
+                </a>
+                <a class="action-btn" href="SAT-Net_BMVC2026.pdf" target="_blank" rel="noopener" download>
+                    <i class="fa-solid fa-file-pdf text-danger"></i>
+                    <span class="lang-en d-none">Download PDF</span><span class="lang-vi">Tải bản PDF</span>
+                </a>
+                <a class="action-btn" href="https://github.com/VNPT-AI-Official/BMVC2026-SAT-Net" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github text-dark"></i>
+                    GitHub
                 </a>
                 <a class="action-btn" href="https://vnpt-ai-official.github.io/ThyroidXL/" target="_blank" rel="noopener">
                     <i class="fa-solid fa-database text-success"></i>
                     <span class="lang-en d-none">ThyroidXL Dataset</span><span class="lang-vi">Bộ dữ liệu ThyroidXL</span>
                 </a>
-                <a class="action-btn" href="https://github.com/VNPT-AI-Official/BMVC2026-SAT-Net" target="_blank" rel="noopener">
-                    <i class="fa-brands fa-github text-dark"></i>
-                    GitHub
+                <a class="action-btn" href="#bibtex-section">
+                    <i class="fa-solid fa-quote-left text-success"></i>
+                    BibTeX
                 </a>
             </div>
         </header>
@@ -887,53 +923,48 @@
             <div class="col-md-3 col-6 mb-3">
                 <div class="stat-card c1">
                     <div class="stat-icon"><i class="fa-solid fa-draw-polygon"></i></div>
-                    <div class="stat-value">81.52%</div>
-                    <div class="stat-label">IoU</div>
-                    <div class="stat-sub"><span class="lang-en d-none">segmentation · ThyroidXL</span><span class="lang-vi">khoanh vùng · ThyroidXL</span></div>
+                    <div class="stat-value">89.12%</div>
+                    <div class="stat-label">Dice</div>
+                    <div class="stat-sub"><span class="lang-en d-none">ThyroidXL · IoU 81.52%</span><span class="lang-vi">ThyroidXL · IoU 81.52%</span></div>
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-3">
                 <div class="stat-card c2">
-                    <div class="stat-icon"><i class="fa-solid fa-shapes"></i></div>
-                    <div class="stat-value">89.12%</div>
-                    <div class="stat-label">Dice</div>
-                    <div class="stat-sub"><span class="lang-en d-none">segmentation · ThyroidXL</span><span class="lang-vi">khoanh vùng · ThyroidXL</span></div>
+                    <div class="stat-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                    <div class="stat-value">85.83%</div>
+                    <div class="stat-label">F1</div>
+                    <div class="stat-sub"><span class="lang-en d-none">malignancy · Acc. 86.63%</span><span class="lang-vi">phân loại ác tính · Acc. 86.63%</span></div>
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-3">
                 <div class="stat-card c3">
-                    <div class="stat-icon"><i class="fa-solid fa-stethoscope"></i></div>
-                    <div class="stat-value">86.63%</div>
-                    <div class="stat-label"><span class="lang-en d-none">Accuracy</span><span class="lang-vi">Độ chính xác</span></div>
-                    <div class="stat-sub"><span class="lang-en d-none">malignancy · ThyroidXL</span><span class="lang-vi">phân loại ác tính · ThyroidXL</span></div>
+                    <div class="stat-icon"><i class="fa-solid fa-shapes"></i></div>
+                    <div class="stat-value">86.68%</div>
+                    <div class="stat-label">Dice</div>
+                    <div class="stat-sub"><span class="lang-en d-none">TN3K · no gland labels</span><span class="lang-vi">TN3K · không dùng nhãn tuyến</span></div>
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-3">
                 <div class="stat-card c4">
-                    <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
-                    <div class="stat-value">85.83%</div>
-                    <div class="stat-label">F1</div>
-                    <div class="stat-sub"><span class="lang-en d-none">malignancy · ThyroidXL</span><span class="lang-vi">phân loại ác tính · ThyroidXL</span></div>
+                    <div class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="stat-value">+81.8</div>
+                    <div class="stat-label"><span class="lang-en d-none">F1 points</span><span class="lang-vi">điểm F1</span></div>
+                    <div class="stat-sub"><span class="lang-en d-none">over the SEEM baseline</span><span class="lang-vi">so với SEEM gốc</span></div>
                 </div>
             </div>
         </div>
 
         <hr class="divider">
 
-        <div class="p-3 mb-4" style="background: #fdf3e7; border: 1px solid #fce2c2; border-radius: var(--radius-md); font-size: 0.95rem;">
-            <i class="fa-solid fa-circle-info" style="color:#c46400"></i>
-            <span class="lang-en d-none"><strong>Paper to appear at BMVC 2026</strong> (Lancaster, UK, 23–26 November 2026; accepted paper ID 81). The camera-ready PDF, author list, code and BibTeX will be added once the proceedings are published.</span><span class="lang-vi"><strong>Bài báo sẽ được trình bày tại BMVC 2026</strong> (Lancaster, Anh, 23–26/11/2026; mã bài được chấp nhận 81). Bản PDF chính thức, danh sách tác giả, mã nguồn và BibTeX sẽ được bổ sung khi kỷ yếu được công bố.</span>
-        </div>
-
         <section class="reveal my-5">
             <h3 class="section-header">
                 <span>💡</span>
-                <span class="lang-en d-none">Overview</span><span class="lang-vi">Tổng Quan</span>
+                <span class="lang-en d-none">Abstract</span><span class="lang-vi">Tóm Tắt Bài Báo</span>
             </h3>
             <div class="p-4"
                 style="background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);">
-                <p class="lang-en d-none mb-0" style="text-align: justify; font-size: 1.08rem; color: var(--ink);">On a thyroid ultrasound image, a diagnostic system has to both <strong>delineate the nodule</strong> and decide whether it is <strong>benign or malignant</strong>. Existing systems treat the two tasks separately: segmentation models do not understand the clinical meaning of the region, while classifiers look at the whole image and are easily distracted by the background. <strong>SAT-Net</strong> solves both tasks in a single model by attaching text semantics — “benign nodule” / “malignant nodule” — to image regions through a <strong>BGE text encoder</strong>, disentangling the two concepts contrastively, adapting the backbone to ultrasound with lightweight <strong>adapters</strong>, and sampling boundary regions with priority. On <strong>ThyroidXL</strong>, SAT-Net reaches <strong>81.52% IoU / 89.12% Dice</strong> for segmentation and <strong>86.63% accuracy / 85.83% F1</strong> for malignancy classification.</p>
-                <p class="lang-vi mb-0" style="text-align: justify; font-size: 1.08rem; color: var(--ink);">Trên ảnh siêu âm tuyến giáp, hệ thống chẩn đoán phải vừa <strong>khoanh chính xác vùng nhân giáp</strong>, vừa kết luận <strong>lành tính hay ác tính</strong>. Các hệ thống hiện nay tách rời hai việc: mô hình khoanh vùng không hiểu ý nghĩa lâm sàng, còn mô hình phân loại nhìn cả ảnh nên dễ bị nhiễu bởi nền. <strong>SAT-Net</strong> gộp hai việc vào một mô hình: gắn ý nghĩa bằng chữ — “nhân lành tính” / “nhân ác tính” — cho từng vùng ảnh qua <strong>bộ mã hóa văn bản BGE</strong>, tách hai khái niệm bằng học tương phản, tinh chỉnh nhẹ cho ảnh siêu âm bằng <strong>adapter</strong> và lấy mẫu ưu tiên vùng biên. Trên <strong>ThyroidXL</strong>, SAT-Net đạt <strong>81.52% IoU / 89.12% Dice</strong> khi khoanh vùng và <strong>86.63% độ chính xác / 85.83% F1</strong> khi phân loại ác tính.</p>
+                <p class="lang-en d-none mb-0" style="text-align: justify; font-size: 1.08rem; color: var(--ink);">Thyroid ultrasound analysis requires both accurate lesion delineation and reliable malignancy prediction. However, existing methods typically treat segmentation and classification as separate tasks: segmentation models often predict only binary lesion masks, whereas image-level classifiers may rely on background cues without explicit lesion localization. We present <strong>SAT-Net</strong>, a unified semantic-aware framework for joint thyroid nodule segmentation and malignancy classification. Instead of attaching a separate image-level classifier to a segmentation backbone, SAT-Net associates lesion regions with benign/malignant semantics through a <strong>frozen BGE text encoder</strong>, a learnable medical concept projection, <strong>contrastive concept separation</strong>, parameter-efficient <strong>adapter tuning</strong>, and a <strong>boundary-aware curriculum sampling</strong> strategy. Class-specific proposed mask logits are used to derive malignancy prediction, while prompt-grounded mask logits produce the final lesion segmentation mask. To the best of our knowledge, SAT-Net is among the first VLM-based promptable segmentation frameworks for joint thyroid nodule segmentation and malignancy classification via mask-level semantic assignment. On <strong>ThyroidXL</strong>, SAT-Net achieves <strong>81.52% IoU and 89.12% Dice</strong> for segmentation, while obtaining the best accuracy and F1 among the evaluated classification baselines, with <strong>86.63% accuracy and 85.83% F1</strong>. On <strong>TN3K</strong>, under a strict setting without TG3K gland annotations or auxiliary gland supervision, SAT-Net achieves <strong>79.21% IoU and 86.68% Dice</strong>.</p>
+                <p class="lang-vi mb-0" style="text-align: justify; font-size: 1.08rem; color: var(--ink);">Phân tích ảnh siêu âm tuyến giáp đòi hỏi vừa khoanh vùng tổn thương chính xác, vừa dự đoán ác tính tin cậy. Tuy nhiên, các phương pháp hiện nay thường tách phân đoạn và phân loại thành hai bài toán riêng: mô hình phân đoạn chỉ cho ra mặt nạ nhị phân, còn bộ phân loại theo ảnh có thể dựa vào tín hiệu nền mà không định vị rõ tổn thương. Chúng tôi đề xuất <strong>SAT-Net</strong>, một khung thống nhất có nhận biết ngữ nghĩa để đồng thời phân đoạn nhân giáp và phân loại ác tính. Thay vì gắn thêm một bộ phân loại theo ảnh vào mô hình phân đoạn, SAT-Net gắn vùng tổn thương với ngữ nghĩa lành tính/ác tính thông qua <strong>bộ mã hóa văn bản BGE đóng băng</strong>, một phép chiếu khái niệm y khoa học được, <strong>tách khái niệm bằng học tương phản</strong>, <strong>tinh chỉnh adapter</strong> tiết kiệm tham số và chiến lược <strong>lấy mẫu theo lộ trình ưu tiên vùng biên</strong>. Mặt nạ đề xuất theo từng lớp được dùng để suy ra dự đoán ác tính, còn mặt nạ định vị theo prompt cho ra mặt nạ phân đoạn cuối cùng. Theo hiểu biết của chúng tôi, SAT-Net nằm trong số những khung phân đoạn theo prompt dựa trên VLM đầu tiên giải đồng thời hai bài toán này bằng cách gán ngữ nghĩa ở mức mặt nạ. Trên <strong>ThyroidXL</strong>, SAT-Net đạt <strong>81.52% IoU và 89.12% Dice</strong> khi phân đoạn, đồng thời có độ chính xác và F1 cao nhất trong các mô hình phân loại đối chứng với <strong>86.63% độ chính xác và 85.83% F1</strong>. Trên <strong>TN3K</strong>, trong thiết lập chặt không dùng nhãn tuyến giáp TG3K hay giám sát tuyến bổ trợ, SAT-Net đạt <strong>79.21% IoU và 86.68% Dice</strong>.</p>
             </div>
         </section>
 
@@ -946,22 +977,22 @@
                 <div class="col-md-4 mb-4">
                     <div class="highlight-card">
                         <span class="highlight-icon text-primary"><i class="fa-solid fa-link"></i></span>
-                        <div class="highlight-title"><span class="lang-en d-none">One Model, Two Tasks</span><span class="lang-vi">Một Mô Hình, Hai Nhiệm Vụ</span></div>
-                        <p class="lang-en d-none">Segmentation and malignancy classification are learned jointly, so the classifier focuses on the nodule instead of the whole, noisy ultrasound image.</p><p class="lang-vi">Khoanh vùng và phân loại ác tính được học đồng thời, nhờ đó bộ phân loại tập trung vào nhân giáp thay vì toàn bộ ảnh siêu âm nhiều nhiễu.</p>
+                        <div class="highlight-title"><span class="lang-en d-none">Where vs. What</span><span class="lang-vi">“Ở đâu” và “là gì”</span></div>
+                        <p class="lang-en d-none">Clinicians need to know both where the nodule is and what it means. Segmenters ignore malignancy, and whole-image classifiers are never forced to look at the lesion. SAT-Net casts diagnosis as <strong>semantic assignment of lesion masks</strong>, so both answers come from the same lesion-level evidence.</p><p class="lang-vi">Bác sĩ cần biết cả nhân giáp nằm ở đâu lẫn nó có ý nghĩa gì. Mô hình phân đoạn bỏ qua tính ác tính, còn bộ phân loại theo cả ảnh không bị buộc phải nhìn vào tổn thương. SAT-Net coi chẩn đoán là <strong>gán ngữ nghĩa cho mặt nạ tổn thương</strong>, nên cả hai câu trả lời đều đến từ cùng bằng chứng ở mức tổn thương.</p>
                     </div>
                 </div>
                 <div class="col-md-4 mb-4">
                     <div class="highlight-card">
                         <span class="highlight-icon text-danger"><i class="fa-solid fa-font"></i></span>
-                        <div class="highlight-title"><span class="lang-en d-none">Disentangling Clinical Concepts</span><span class="lang-vi">Tách Bạch Khái Niệm Lâm Sàng</span></div>
-                        <p class="lang-en d-none">An off-the-shelf model confuses “benign” and “malignant” nodules, reaching only 27.9% accuracy. Contrastive concept disentanglement separates the two text concepts.</p><p class="lang-vi">Mô hình gốc nhầm lẫn hai khái niệm “lành tính” và “ác tính”, chỉ đạt 27.9% độ chính xác. Kỹ thuật tách khái niệm tương phản giúp phân biệt rõ hai khái niệm.</p>
+                        <div class="highlight-title"><span class="lang-en d-none">Semantic Concept Gap</span><span class="lang-vi">Khoảng Cách Khái Niệm</span></div>
+                        <p class="lang-en d-none">A SEEM baseline segments reasonably (82.47% Dice) but almost fails at diagnosis: <strong>27.91% accuracy, 4.07% F1</strong>. “Benign” and “malignant” nodule prompts are nearly identical in its text space, so masks cannot be labelled reliably.</p><p class="lang-vi">SEEM gốc phân đoạn khá (82.47% Dice) nhưng gần như thất bại khi chẩn đoán: <strong>27.91% độ chính xác, 4.07% F1</strong>. Hai prompt “lành tính” và “ác tính” gần như trùng nhau trong không gian văn bản của nó, nên không gán nhãn mặt nạ được.</p>
                     </div>
                 </div>
                 <div class="col-md-4 mb-4">
                     <div class="highlight-card">
-                        <span class="highlight-icon text-success"><i class="fa-solid fa-sliders"></i></span>
-                        <div class="highlight-title"><span class="lang-en d-none">Lightweight Ultrasound Adaptation</span><span class="lang-vi">Thích Nghi Gọn Nhẹ Cho Siêu Âm</span></div>
-                        <p class="lang-en d-none">Adapter tuning specialises the backbone to ultrasound images, and boundary-prioritised sampling sharpens the nodule contour.</p><p class="lang-vi">Tinh chỉnh bằng adapter giúp mô hình nền thích nghi với ảnh siêu âm, còn chiến lược lấy mẫu ưu tiên vùng biên giúp đường viền nhân giáp chính xác hơn.</p>
+                        <span class="highlight-icon text-success"><i class="fa-solid fa-wave-square"></i></span>
+                        <div class="highlight-title"><span class="lang-en d-none">Visual Domain Gap</span><span class="lang-vi">Khoảng Cách Miền Ảnh</span></div>
+                        <p class="lang-en d-none">Speckle noise, low contrast and blurry boundaries make natural-image features a poor fit for ultrasound. Full fine-tuning overfits a limited medical dataset; freezing leaves the encoder under-adapted. Lightweight <strong>adapters</strong> resolve this.</p><p class="lang-vi">Nhiễu đốm, độ tương phản thấp và biên mờ khiến đặc trưng học từ ảnh tự nhiên không hợp với siêu âm. Tinh chỉnh toàn bộ dễ quá khớp trên dữ liệu y tế hạn chế, còn đóng băng thì mô hình thích nghi kém. Các <strong>adapter</strong> gọn nhẹ giải quyết vấn đề này.</p>
                     </div>
                 </div>
             </div>
@@ -970,48 +1001,64 @@
         <section class="reveal my-5">
             <h3 class="section-header">
                 <span>🔧</span>
-                <span class="lang-en d-none">Proposed Method: SAT-Net</span><span class="lang-vi">Phương Pháp Đề Xuất: SAT-Net</span>
+                <span class="lang-en d-none">Proposed Method: SAT-Net Architecture</span><span class="lang-vi">Phương Pháp Đề Xuất: Kiến Trúc SAT-Net</span>
             </h3>
+            <div class="figure-box mb-4">
+                <img src="assets/paper/architecture.webp" alt="SAT-Net architecture" class="figure-hover img-fluid" loading="lazy"
+                    onclick="openLightbox('assets/paper/architecture.webp', 'Figure 1: Overall architecture of SAT-Net.')">
+                <div class="figure-caption">
+                    <strong class="lang-en d-none">Figure 1: Overall architecture of SAT-Net.</strong><strong class="lang-vi">Hình 1: Kiến trúc tổng thể của SAT-Net.</strong>
+                    <span class="lang-en d-none">An adapter-tuned FocalNet encoder feeds multi-scale features to the original SEEM decoder. A frozen BGE text encoder with a trainable projection encodes the class concept prompts (“a benign / malignant thyroid tumor”) and a general grounding prompt (“a thyroid tumor”). Class-specific proposed masks give the malignancy prediction; grounding masks give the lesion segmentation.</span><span class="lang-vi">Bộ mã hóa FocalNet có adapter đưa đặc trưng đa tỉ lệ vào bộ giải mã SEEM gốc. Bộ mã hóa văn bản BGE đóng băng cùng phép chiếu học được mã hóa các prompt khái niệm (“khối u giáp lành tính / ác tính”) và prompt định vị chung (“khối u giáp”). Mặt nạ đề xuất theo lớp cho dự đoán ác tính; mặt nạ định vị cho kết quả phân đoạn tổn thương.</span>
+                </div>
+            </div>
             <div class="row">
-                <div class="col-md-3 mb-3">
+                <div class="col-md-6 col-lg-3 mb-3">
                     <div class="p-3"
                         style="background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 10px; height: 100%;">
                         <h5 class="font-weight-bold" style="color: var(--accent);">
                             <span class="badge badge-primary mr-1">1</span>
-                            <span class="lang-en d-none">Region-Level Text Semantics</span><span class="lang-vi">Ngữ Nghĩa Văn Bản Theo Vùng</span>
+                            <span class="lang-en d-none">Semantic Concept Learning</span><span class="lang-vi">Học Khái Niệm Ngữ Nghĩa</span>
                         </h5>
-                        <p class="small mb-0 text-muted"><span class="lang-en d-none">Image regions are aligned with the text concepts “benign nodule” and “malignant nodule” encoded by BGE.</span><span class="lang-vi">Các vùng ảnh được gắn với khái niệm văn bản “nhân lành tính” và “nhân ác tính” do BGE mã hóa.</span></p>
+                        <p class="small mb-0 text-muted"><span class="lang-en d-none">The SEEM text encoder is replaced by a frozen <code>BGE-large-en-v1.5</code>. Its CLS embedding is projected 1024→512 by a trainable linear layer and L2-normalised; a contrastive loss <code>L<sub>con</sub> = log(1 + exp((cos(z<sub>b</sub>, z<sub>m</sub>) − 1)/τ))</code>, τ = 0.2, pushes benign and malignant concepts apart.</span><span class="lang-vi">Bộ mã hóa văn bản của SEEM được thay bằng <code>BGE-large-en-v1.5</code> đóng băng. Embedding CLS được chiếu 1024→512 qua một lớp tuyến tính học được rồi chuẩn hóa L2; hàm mất mát tương phản <code>L<sub>con</sub> = log(1 + exp((cos(z<sub>b</sub>, z<sub>m</sub>) − 1)/τ))</code>, τ = 0.2, đẩy hai khái niệm lành tính và ác tính ra xa nhau.</span></p>
                     </div>
                 </div>
-                <div class="col-md-3 mb-3">
+                <div class="col-md-6 col-lg-3 mb-3">
                     <div class="p-3"
                         style="background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 10px; height: 100%;">
                         <h5 class="font-weight-bold" style="color: var(--accent);">
                             <span class="badge badge-primary mr-1">2</span>
-                            <span class="lang-en d-none">Contrastive Disentanglement</span><span class="lang-vi">Tách Khái Niệm Tương Phản</span>
+                            <span class="lang-en d-none">Adapter Tuning</span><span class="lang-vi">Tinh Chỉnh Adapter</span>
                         </h5>
-                        <p class="small mb-0 text-muted"><span class="lang-en d-none">A contrastive objective pushes the two clinical concepts apart so they are no longer confused.</span><span class="lang-vi">Hàm mục tiêu tương phản đẩy hai khái niệm lâm sàng ra xa nhau để không còn bị nhầm lẫn.</span></p>
+                        <p class="small mb-0 text-muted"><span class="lang-en d-none">Bottleneck adapters <code>A(h) = W<sub>up</sub> σ(W<sub>down</sub> h)</code> are inserted into every Focal block — one after focal modulation, one parallel to the FFN — while the backbone stays frozen. This gives the largest segmentation gain in the ablation.</span><span class="lang-vi">Các adapter dạng nút cổ chai <code>A(h) = W<sub>up</sub> σ(W<sub>down</sub> h)</code> được chèn vào mọi khối Focal — một sau nhánh focal modulation, một song song với FFN — trong khi mô hình nền được đóng băng. Đây là thành phần cải thiện phân đoạn nhiều nhất trong thí nghiệm loại bỏ.</span></p>
                     </div>
                 </div>
-                <div class="col-md-3 mb-3">
+                <div class="col-md-6 col-lg-3 mb-3">
                     <div class="p-3"
                         style="background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 10px; height: 100%;">
                         <h5 class="font-weight-bold" style="color: var(--accent);">
                             <span class="badge badge-primary mr-1">3</span>
-                            <span class="lang-en d-none">Adapter Tuning</span><span class="lang-vi">Tinh Chỉnh Bằng Adapter</span>
+                            <span class="lang-en d-none">Dual Mask Inference</span><span class="lang-vi">Suy Luận Hai Nhánh Mặt Nạ</span>
                         </h5>
-                        <p class="small mb-0 text-muted"><span class="lang-en d-none">Only lightweight adapters are trained to specialise the model to thyroid ultrasound.</span><span class="lang-vi">Chỉ huấn luyện các adapter gọn nhẹ để chuyên biệt hóa mô hình cho ảnh siêu âm tuyến giáp.</span></p>
+                        <p class="small mb-0 text-muted"><span class="lang-en d-none">Class-specific mask logits are aggregated into benign/malignant activation maps, and the image label is decided by <strong>foreground pixel voting</strong>. Segmentation uses the query best aligned with the grounding prompt, thresholded at 0.5 with no post-processing.</span><span class="lang-vi">Mặt nạ theo lớp được tổng hợp thành bản đồ kích hoạt lành tính/ác tính, nhãn của ảnh được quyết định bằng <strong>bỏ phiếu theo điểm ảnh tiền cảnh</strong>. Phân đoạn dùng query khớp nhất với prompt định vị, lấy ngưỡng 0.5, không hậu xử lý.</span></p>
                     </div>
                 </div>
-                <div class="col-md-3 mb-3">
+                <div class="col-md-6 col-lg-3 mb-3">
                     <div class="p-3"
                         style="background: var(--bg-elevated); border: 1px solid var(--hairline); border-radius: 10px; height: 100%;">
                         <h5 class="font-weight-bold" style="color: var(--accent);">
                             <span class="badge badge-primary mr-1">4</span>
-                            <span class="lang-en d-none">Boundary-Prioritised Sampling</span><span class="lang-vi">Lấy Mẫu Ưu Tiên Vùng Biên</span>
+                            <span class="lang-en d-none">Boundary-Aware Curriculum</span><span class="lang-vi">Lộ Trình Ưu Tiên Vùng Biên</span>
                         </h5>
-                        <p class="small mb-0 text-muted"><span class="lang-en d-none">Training samples emphasise nodule boundaries, where segmentation errors concentrate.</span><span class="lang-vi">Dữ liệu huấn luyện được lấy mẫu ưu tiên vùng biên nhân giáp — nơi lỗi khoanh vùng tập trung nhiều nhất.</span></p>
+                        <p class="small mb-0 text-muted"><span class="lang-en d-none">Supervision points are drawn from four pools — uncertainty / boundary / interior / random — whose shares shift linearly from <strong>75/10/0/15%</strong> in the first epoch to <strong>40/40/10/10%</strong> in the last, refining the nodule contour late in training.</span><span class="lang-vi">Các điểm giám sát được lấy từ bốn nhóm — bất định / biên / bên trong / ngẫu nhiên — với tỉ lệ thay đổi tuyến tính từ <strong>75/10/0/15%</strong> ở epoch đầu đến <strong>40/40/10/10%</strong> ở epoch cuối, giúp tinh chỉnh đường viền nhân giáp ở giai đoạn cuối huấn luyện.</span></p>
                     </div>
+                </div>
+            </div>
+            <div class="figure-box mt-3 mb-0">
+                <img src="assets/paper/adapter.webp" alt="Full fine-tuning versus adapter-based tuning in FocalNet" class="figure-hover img-fluid" loading="lazy"
+                    onclick="openLightbox('assets/paper/adapter.webp', 'Figure 2: Full fine-tuning and adapter-based tuning in the FocalNet image encoder.')">
+                <div class="figure-caption">
+                    <strong class="lang-en d-none">Figure 2: Full fine-tuning and adapter-based tuning in the FocalNet image encoder.</strong><strong class="lang-vi">Hình 2: Tinh chỉnh toàn bộ so với tinh chỉnh bằng adapter trong bộ mã hóa ảnh FocalNet.</strong>
+                    <span class="lang-en d-none">Only the inserted adapters (and task heads) are updated, preserving the pretrained visual prior while learning ultrasound-specific corrections.</span><span class="lang-vi">Chỉ các adapter được chèn thêm (và các đầu ra nhiệm vụ) được cập nhật, giữ nguyên tri thức thị giác đã huấn luyện trước và học thêm phần hiệu chỉnh riêng cho siêu âm.</span>
                 </div>
             </div>
         </section>
@@ -1019,29 +1066,183 @@
         <section class="reveal my-5">
             <h3 class="section-header">
                 <span>✨</span>
-                <span class="lang-en d-none">Results</span><span class="lang-vi">Kết Quả</span>
+                <span class="lang-en d-none">Quantitative Results &amp; Benchmarks</span><span class="lang-vi">Kết Quả Định Lượng &amp; So Sánh Chuẩn</span>
             </h3>
-            <p><span class="lang-en d-none">SAT-Net outperforms the compared segmentation and classification models (including nnU-Net, U-Net++, Swin-T and ConvNeXt) on <a href="https://vnpt-ai-official.github.io/ThyroidXL/">ThyroidXL</a>, and leads the methods that use no auxiliary thyroid-gland labels on TN3K.</span><span class="lang-vi">SAT-Net vượt các mô hình khoanh vùng và phân loại đối chứng (gồm nnU-Net, U-Net++, Swin-T, ConvNeXt) trên <a href="https://vnpt-ai-official.github.io/ThyroidXL/">ThyroidXL</a>, và dẫn đầu nhóm phương pháp không dùng nhãn tuyến giáp bổ trợ trên TN3K.</span></p>
+            <p><span class="lang-en d-none"><a href="https://vnpt-ai-official.github.io/ThyroidXL/">ThyroidXL</a> is the main benchmark (class-aware segmentation and malignancy prediction) with a <strong>patient-level split</strong>: 3,354 training and 739 test patients, no overlap. TN3K is used for segmentation only, without TG3K gland annotations or auxiliary gland supervision. All classification baselines use the full ultrasound image, not ground-truth lesion crops. Bold marks the best result.</span><span class="lang-vi"><a href="https://vnpt-ai-official.github.io/ThyroidXL/">ThyroidXL</a> là bộ đánh giá chính (phân đoạn theo lớp và dự đoán ác tính), chia theo <strong>bệnh nhân</strong>: 3.354 bệnh nhân huấn luyện và 739 bệnh nhân kiểm thử, không trùng lặp. TN3K chỉ dùng cho phân đoạn, không dùng nhãn tuyến TG3K hay giám sát tuyến bổ trợ. Mọi mô hình phân loại đối chứng dùng toàn bộ ảnh siêu âm, không dùng vùng cắt theo nhãn. Giá trị in đậm là tốt nhất.</span></p>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h5 class="font-weight-bold mb-2"><span class="lang-en d-none">Table 2: ThyroidXL segmentation (%)</span><span class="lang-vi">Bảng 2: Phân đoạn trên ThyroidXL (%)</span></h5>
+                    <div class="result-table-wrap">
+                        <div class="table-responsive">
+                            <table class="table result-table">
+                                <thead><tr><th class="model-cell">Method</th><th class="model-cell">Backbone</th><th>IoU &uarr;</th><th>Dice &uarr;</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="model-cell">TransUNet</td><td class="model-cell">ResNet-50 + ViT</td><td>79.04</td><td>87.34</td></tr>
+                                    <tr><td class="model-cell">DeepLabV3+</td><td class="model-cell">EfficientNet-B6</td><td>80.19</td><td>88.26</td></tr>
+                                    <tr><td class="model-cell">DeepLabV3</td><td class="model-cell">EfficientNet-B6</td><td>80.28</td><td>88.32</td></tr>
+                                    <tr><td class="model-cell">U-Net</td><td class="model-cell">EfficientNet-B6</td><td>80.41</td><td>88.40</td></tr>
+                                    <tr><td class="model-cell">U-Net++</td><td class="model-cell">EfficientNet-B6</td><td>80.42</td><td>88.42</td></tr>
+                                    <tr><td class="model-cell">SAMUS</td><td class="model-cell">SAM ViT-B + CNN</td><td>80.76</td><td>88.54</td></tr>
+                                    <tr><td class="model-cell">SegFormer</td><td class="model-cell">MiT-B5</td><td>80.66</td><td>88.63</td></tr>
+                                    <tr><td class="model-cell">MedNeXt</td><td class="model-cell">ConvNeXt-style</td><td>80.78</td><td>88.69</td></tr>
+                                    <tr><td class="model-cell">nnU-Net (2D)</td><td class="model-cell">Self-configured U-Net</td><td>80.84</td><td>88.73</td></tr>
+                                    <tr class="ours-row"><td class="model-cell"><span class="lang-en d-none">SAT-Net (Ours)</span><span class="lang-vi">SAT-Net (Của nhóm)</span></td><td class="model-cell">Focal</td><td><strong>81.52</strong></td><td><strong>89.12</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <h5 class="font-weight-bold mb-2"><span class="lang-en d-none">Table 1: TN3K segmentation, no gland supervision (%)</span><span class="lang-vi">Bảng 1: Phân đoạn trên TN3K, không giám sát tuyến (%)</span></h5>
+                    <div class="result-table-wrap">
+                        <div class="table-responsive">
+                            <table class="table result-table">
+                                <thead><tr><th class="model-cell">Method</th><th>IoU &uarr;</th><th>Dice &uarr;</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="model-cell">CIL-Net</td><td>69.04</td><td>82.14</td></tr>
+                                    <tr><td class="model-cell">TRFE</td><td>68.33</td><td>81.91</td></tr>
+                                    <tr><td class="model-cell">DeepLabV3</td><td>70.60</td><td>82.77</td></tr>
+                                    <tr><td class="model-cell">SAMUS</td><td>–</td><td>83.05</td></tr>
+                                    <tr><td class="model-cell">TRFE+</td><td>–</td><td>83.30</td></tr>
+                                    <tr><td class="model-cell">US-Net</td><td>71.38</td><td>83.66</td></tr>
+                                    <tr><td class="model-cell">DTC</td><td>72.92</td><td>83.65</td></tr>
+                                    <tr><td class="model-cell">Deblurring-MIM</td><td>74.62</td><td>83.68</td></tr>
+                                    <tr><td class="model-cell">GDSSA-Net</td><td>74.96</td><td>84.27</td></tr>
+                                    <tr><td class="model-cell">SHAN</td><td>73.03</td><td>84.61</td></tr>
+                                    <tr><td class="model-cell">TnSeg</td><td>73.59</td><td>85.71</td></tr>
+                                    <tr><td class="model-cell">SSMT-Net (w/o gland)</td><td>73.18</td><td>85.74</td></tr>
+                                    <tr><td class="model-cell">Adapting VFM</td><td>76.99</td><td>86.01</td></tr>
+                                    <tr class="ours-row"><td class="model-cell"><span class="lang-en d-none">SAT-Net (Ours)</span><span class="lang-vi">SAT-Net (Của nhóm)</span></td><td><strong>79.21</strong></td><td><strong>86.68</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="mb-4">
-                <h5 class="font-weight-bold mb-2"><span class="lang-en d-none">Segmentation and classification results (%)</span><span class="lang-vi">Kết quả khoanh vùng và phân loại (%)</span></h5>
+                <h5 class="font-weight-bold mb-2"><span class="lang-en d-none">Table 3: ThyroidXL image-level malignancy classification (%)</span><span class="lang-vi">Bảng 3: Phân loại ác tính theo ảnh trên ThyroidXL (%)</span></h5>
                 <div class="result-table-wrap">
                     <div class="table-responsive">
                         <table class="table result-table">
-                            <thead><tr><th rowspan="2" class="model-cell">Dataset</th><th colspan="2"><span class="lang-en d-none">Segmentation</span><span class="lang-vi">Khoanh vùng</span></th><th colspan="2"><span class="lang-en d-none">Classification</span><span class="lang-vi">Phân loại</span></th></tr><tr><th>IoU</th><th>Dice</th><th><span class="lang-en d-none">Accuracy</span><span class="lang-vi">Độ chính xác</span></th><th>F1</th></tr></thead>
-                            <tbody><tr class="ours-row"><td class="model-cell">ThyroidXL</td><td><strong>81.52</strong></td><td><strong>89.12</strong></td><td><strong>86.63</strong></td><td><strong>85.83</strong></td></tr><tr><td class="model-cell">TN3K</td><td>79.21</td><td>86.68</td><td>–</td><td>–</td></tr></tbody>
+                            <thead><tr><th class="model-cell">Method</th><th>Acc. &uarr;</th><th>Sens. &uarr;</th><th>Spec. &uarr;</th><th>F1 &uarr;</th></tr></thead>
+                            <tbody>
+                                <tr><td class="model-cell">ViT-B/16</td><td>79.85</td><td>73.92</td><td>85.00</td><td>77.34</td></tr>
+                                <tr><td class="model-cell">AlexNet</td><td>79.80</td><td>84.70</td><td>75.60</td><td>79.60</td></tr>
+                                <tr><td class="model-cell">ResNet50</td><td>82.60</td><td>84.60</td><td>80.60</td><td>80.60</td></tr>
+                                <tr><td class="model-cell">EfficientNet-B6</td><td>81.40</td><td>85.80</td><td>77.60</td><td>81.10</td></tr>
+                                <tr><td class="model-cell">EfficientNet-B7</td><td>83.10</td><td>83.30</td><td>82.90</td><td>82.00</td></tr>
+                                <tr><td class="model-cell">VGG-11</td><td>81.80</td><td>84.50</td><td>79.40</td><td>81.20</td></tr>
+                                <tr><td class="model-cell">DenseNet121</td><td>83.57</td><td>79.77</td><td>86.88</td><td>81.88</td></tr>
+                                <tr><td class="model-cell">VGG-13</td><td>83.00</td><td>85.50</td><td>80.90</td><td>82.40</td></tr>
+                                <tr><td class="model-cell">ConvNeXt-T</td><td>84.91</td><td>81.31</td><td><strong>88.04</strong></td><td>83.37</td></tr>
+                                <tr><td class="model-cell">Swin-T</td><td>84.19</td><td><strong>87.06</strong></td><td>81.70</td><td>83.67</td></tr>
+                                <tr><td class="model-cell">ResNet34</td><td>82.50</td><td>79.80</td><td>84.90</td><td>83.90</td></tr>
+                                <tr class="ours-row"><td class="model-cell"><span class="lang-en d-none">SAT-Net (Ours)</span><span class="lang-vi">SAT-Net (Của nhóm)</span></td><td><strong>86.63</strong></td><td><strong>87.06</strong></td><td>86.25</td><td><strong>85.83</strong></td></tr>
+                            </tbody>
                         </table>
                     </div>
                 </div>
-                <p class="small text-muted mt-2 mb-0"><span class="lang-en d-none">Figures from the team's summary of the accepted paper; detailed comparison tables will be added from the camera-ready version.</span><span class="lang-vi">Số liệu theo bản tóm tắt nội bộ của nhóm về bài báo đã được chấp nhận; các bảng so sánh chi tiết sẽ được bổ sung từ bản chính thức.</span></p>
+            </div>
+
+            <div class="mb-4">
+                <h5 class="font-weight-bold mb-2"><span class="lang-en d-none">Table 4: Unified ThyroidXL segmentation–classification (%)</span><span class="lang-vi">Bảng 4: Đồng thời phân đoạn – phân loại trên ThyroidXL (%)</span></h5>
+                <div class="result-table-wrap">
+                    <div class="table-responsive">
+                        <table class="table result-table">
+                            <thead><tr><th class="model-cell">Method</th><th class="model-cell">Backbone</th><th>Acc. &uarr;</th><th>Sens. &uarr;</th><th>Spec. &uarr;</th><th>F1 &uarr;</th><th>IoU &uarr;</th><th>Dice &uarr;</th></tr></thead>
+                            <tbody>
+                                <tr><td class="model-cell">U-Net</td><td class="model-cell">Eff-B5</td><td>82.10</td><td>71.30</td><td><strong>98.20</strong></td><td>80.30</td><td>62.10</td><td>69.70</td></tr>
+                                <tr><td class="model-cell">U-Net</td><td class="model-cell">Eff-B6</td><td>84.20</td><td>74.30</td><td><strong>98.20</strong></td><td>83.50</td><td>64.00</td><td>71.60</td></tr>
+                                <tr><td class="model-cell">U-Net++</td><td class="model-cell">Eff-B5</td><td>84.80</td><td>75.50</td><td><strong>98.20</strong></td><td>84.00</td><td>64.80</td><td>72.50</td></tr>
+                                <tr><td class="model-cell">U-Net++</td><td class="model-cell">Eff-B6</td><td>83.80</td><td>74.90</td><td>98.10</td><td>82.40</td><td>64.10</td><td>71.70</td></tr>
+                                <tr><td class="model-cell">SEEM</td><td class="model-cell">Focal</td><td>27.91</td><td>2.16</td><td>33.39</td><td>4.07</td><td>72.13</td><td>82.47</td></tr>
+                                <tr class="ours-row"><td class="model-cell"><span class="lang-en d-none">SAT-Net (Ours)</span><span class="lang-vi">SAT-Net (Của nhóm)</span></td><td class="model-cell">Focal</td><td><strong>86.63</strong></td><td><strong>87.06</strong></td><td>86.25</td><td><strong>85.83</strong></td><td><strong>81.52</strong></td><td><strong>89.12</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="small text-muted mt-2 mb-0"><span class="lang-en d-none">SAT-Net exceeds nnU-Net (2D) by +0.68 IoU / +0.39 Dice and gives the best accuracy and F1, with competitive sensitivity and specificity.</span><span class="lang-vi">SAT-Net vượt nnU-Net (2D) +0.68 IoU / +0.39 Dice và có độ chính xác, F1 cao nhất, trong khi độ nhạy và độ đặc hiệu vẫn cạnh tranh.</span></p>
+            </div>
+        </section>
+
+        <section class="reveal my-5">
+            <h3 class="section-header">
+                <span>🔬</span>
+                <span class="lang-en d-none">Ablation Study</span><span class="lang-vi">Phân Tích Thành Phần</span>
+            </h3>
+            <p><span class="lang-en d-none"><strong>SC</strong>: semantic concept learning · <strong>AD</strong>: adapter tuning · <strong>BS</strong>: boundary sampling. SC fixes the diagnosis failure of the baseline (F1 4.07% → 81.80%), AD gives the largest localization gain, and BS adds the final boundary refinement while shifting the operating point toward higher specificity.</span><span class="lang-vi"><strong>SC</strong>: học khái niệm ngữ nghĩa · <strong>AD</strong>: tinh chỉnh adapter · <strong>BS</strong>: lấy mẫu vùng biên. SC khắc phục việc chẩn đoán thất bại của mô hình gốc (F1 4.07% → 81.80%), AD cải thiện định vị nhiều nhất, còn BS tinh chỉnh biên ở bước cuối và dịch điểm vận hành về phía độ đặc hiệu cao hơn.</span></p>
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <h5 class="font-weight-bold mb-2"><span class="lang-en d-none">Table 5: Cumulative ablation on ThyroidXL (%)</span><span class="lang-vi">Bảng 5: Loại bỏ thành phần lũy tiến trên ThyroidXL (%)</span></h5>
+                    <div class="result-table-wrap">
+                        <div class="table-responsive">
+                            <table class="table result-table">
+                                <thead><tr><th class="model-cell">Variant</th><th>IoU</th><th>Dice</th><th>Acc.</th><th>Sens.</th><th>Spec.</th><th>F1</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="model-cell">Baseline (SEEM)</td><td>72.13</td><td>82.47</td><td>27.91</td><td>2.16</td><td>33.39</td><td>4.07</td></tr>
+                                    <tr><td class="model-cell">+ SC</td><td>73.50</td><td>83.59</td><td>82.38</td><td>85.11</td><td>80.00</td><td>81.80</td></tr>
+                                    <tr><td class="model-cell">+ SC + AD</td><td>80.93</td><td>88.74</td><td>85.72</td><td><strong>90.25</strong></td><td>81.79</td><td>85.46</td></tr>
+                                    <tr class="ours-row"><td class="model-cell">+ SC + AD + BS</td><td><strong>81.52</strong></td><td><strong>89.12</strong></td><td><strong>86.63</strong></td><td>87.06</td><td><strong>86.25</strong></td><td><strong>85.83</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="font-weight-bold mb-2"><span class="lang-en d-none">Table 6: TN3K ablation (%)</span><span class="lang-vi">Bảng 6: Loại bỏ thành phần trên TN3K (%)</span></h5>
+                    <div class="result-table-wrap">
+                        <div class="table-responsive">
+                            <table class="table result-table">
+                                <thead><tr><th class="model-cell">Variant</th><th>IoU</th><th>Dice</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="model-cell">Baseline</td><td>75.28</td><td>83.46</td></tr>
+                                    <tr><td class="model-cell">+ AD</td><td>78.53</td><td>86.19</td></tr>
+                                    <tr class="ours-row"><td class="model-cell">+ AD + BS</td><td><strong>79.21</strong></td><td><strong>86.68</strong></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="figure-box mb-4">
+                <div class="table-responsive">
+                    <div class="qual-grid">
+                        <div></div><div class="qual-head">Baseline</div><div class="qual-head">+SC</div><div class="qual-head">+SC+AD</div><div class="qual-head">+SC+AD+BS</div>
+                        <div class="qual-row"><span class="lang-en d-none">Benign 1</span><span class="lang-vi">Lành tính 1</span></div>
+                        <img src="assets/paper/qual_00.webp" alt="Benign 1, baseline" loading="lazy" onclick="openLightbox(this.src, 'Benign 1 — Baseline')"><img src="assets/paper/qual_01.webp" alt="Benign 1, +SC" loading="lazy" onclick="openLightbox(this.src, 'Benign 1 — +SC')"><img src="assets/paper/qual_02.webp" alt="Benign 1, +SC+AD" loading="lazy" onclick="openLightbox(this.src, 'Benign 1 — +SC+AD')"><img src="assets/paper/qual_03.webp" alt="Benign 1, +SC+AD+BS" loading="lazy" onclick="openLightbox(this.src, 'Benign 1 — +SC+AD+BS')">
+                        <div class="qual-row"><span class="lang-en d-none">Benign 2</span><span class="lang-vi">Lành tính 2</span></div>
+                        <img src="assets/paper/qual_04.webp" alt="Benign 2, baseline" loading="lazy" onclick="openLightbox(this.src, 'Benign 2 — Baseline')"><img src="assets/paper/qual_05.webp" alt="Benign 2, +SC" loading="lazy" onclick="openLightbox(this.src, 'Benign 2 — +SC')"><img src="assets/paper/qual_06.webp" alt="Benign 2, +SC+AD" loading="lazy" onclick="openLightbox(this.src, 'Benign 2 — +SC+AD')"><img src="assets/paper/qual_07.webp" alt="Benign 2, +SC+AD+BS" loading="lazy" onclick="openLightbox(this.src, 'Benign 2 — +SC+AD+BS')">
+                        <div class="qual-row"><span class="lang-en d-none">Malignant 1</span><span class="lang-vi">Ác tính 1</span></div>
+                        <img src="assets/paper/qual_08.webp" alt="Malignant 1, baseline" loading="lazy" onclick="openLightbox(this.src, 'Malignant 1 — Baseline')"><img src="assets/paper/qual_09.webp" alt="Malignant 1, +SC" loading="lazy" onclick="openLightbox(this.src, 'Malignant 1 — +SC')"><img src="assets/paper/qual_10.webp" alt="Malignant 1, +SC+AD" loading="lazy" onclick="openLightbox(this.src, 'Malignant 1 — +SC+AD')"><img src="assets/paper/qual_11.webp" alt="Malignant 1, +SC+AD+BS" loading="lazy" onclick="openLightbox(this.src, 'Malignant 1 — +SC+AD+BS')">
+                        <div class="qual-row"><span class="lang-en d-none">Malignant 2</span><span class="lang-vi">Ác tính 2</span></div>
+                        <img src="assets/paper/qual_12.webp" alt="Malignant 2, baseline" loading="lazy" onclick="openLightbox(this.src, 'Malignant 2 — Baseline')"><img src="assets/paper/qual_13.webp" alt="Malignant 2, +SC" loading="lazy" onclick="openLightbox(this.src, 'Malignant 2 — +SC')"><img src="assets/paper/qual_14.webp" alt="Malignant 2, +SC+AD" loading="lazy" onclick="openLightbox(this.src, 'Malignant 2 — +SC+AD')"><img src="assets/paper/qual_15.webp" alt="Malignant 2, +SC+AD+BS" loading="lazy" onclick="openLightbox(this.src, 'Malignant 2 — +SC+AD+BS')">
+                    </div>
+                </div>
+                <div class="figure-caption">
+                    <strong class="lang-en d-none">Figure 3: Qualitative comparison across the four ablation stages on ThyroidXL.</strong><strong class="lang-vi">Hình 3: So sánh định tính qua bốn giai đoạn loại bỏ thành phần trên ThyroidXL.</strong>
+                    <span class="lang-en d-none">Green: ground truth; red: prediction. SC stabilises the semantic label, AD improves contour alignment, and BS gives the closest match to the ground-truth boundary.</span><span class="lang-vi">Xanh lá: nhãn chuẩn; đỏ: dự đoán. SC giúp nhãn ngữ nghĩa ổn định, AD làm đường viền khớp hơn, còn BS cho đường biên sát nhãn chuẩn nhất.</span>
+                </div>
+            </div>
+
+            <div class="figure-box mb-0">
+                <img src="assets/paper/embeddings.webp" alt="PCA and t-SNE of benign and malignant concept embeddings" class="figure-hover img-fluid" loading="lazy"
+                    onclick="openLightbox('assets/paper/embeddings.webp', 'Figure 4: PCA and t-SNE of benign and malignant concept embeddings.')">
+                <div class="figure-caption">
+                    <strong class="lang-en d-none">Figure 4: PCA and t-SNE of benign and malignant concept embeddings under original SEEM, raw BGE, and the SAT-Net projector.</strong><strong class="lang-vi">Hình 4: PCA và t-SNE của embedding khái niệm lành tính / ác tính với SEEM gốc, BGE thô và bộ chiếu của SAT-Net.</strong>
+                    <span class="lang-en d-none">The SEEM language encoder produces heavily overlapping concepts; raw BGE separates them better; after the trained projector the two classes become compact and clearly separated, matching the classification gain from SC.</span><span class="lang-vi">Bộ mã hóa ngôn ngữ của SEEM cho hai khái niệm chồng lấn mạnh; BGE thô tách tốt hơn; sau bộ chiếu đã huấn luyện, hai lớp trở nên gọn và tách biệt rõ, khớp với mức cải thiện phân loại nhờ SC.</span>
+                </div>
             </div>
         </section>
 
         <section class="reveal my-5">
             <h3 class="section-header">
                 <span>📸</span>
-                <span class="lang-en d-none">At BMVC 2026</span><span class="lang-vi">Tại hội nghị BMVC 2026</span>
+                <span class="lang-en d-none">At BMVC 2026</span><span class="lang-vi">Hình Ảnh Tại BMVC 2026</span>
             </h3>
-            <p class="mb-4"><span class="lang-en d-none">SAT-Net was presented as a poster (board 3) at the British Machine Vision Conference 2026 in Lancaster, UK.</span><span class="lang-vi">SAT-Net được trình bày dưới dạng poster (bảng số 3) tại Hội nghị British Machine Vision Conference 2026 ở Lancaster, Vương quốc Anh.</span></p>
+            <p class="mb-4"><span class="lang-en d-none">SAT-Net was presented as a poster (board 3) at the British Machine Vision Conference 2026 in Lancaster, UK, 23–26 November 2026.</span><span class="lang-vi">SAT-Net được trình bày dưới dạng poster (bảng số 3) tại Hội nghị British Machine Vision Conference 2026 ở Lancaster, Vương quốc Anh, 23–26/11/2026.</span></p>
             <div class="row">
                 <div class="col-md-6 mb-4">
                     <div class="gallery-item" role="button" tabindex="0" onclick="openLightbox('assets/bmvc2026/poster-presenter.webp', 'SAT-Net poster — BMVC 2026, Lancaster')" onkeydown="if(event.key==='Enter')this.click()">
@@ -1068,6 +1269,29 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+        <section class="reveal my-5" id="bibtex-section">
+            <h3 class="section-header">
+                <span>📚</span>
+                <span class="lang-en d-none">Citation</span><span class="lang-vi">Trích Dẫn Bài Báo (BibTeX)</span>
+            </h3>
+            <p><span class="lang-en d-none">If you find this work useful, please cite:</span><span class="lang-vi">Nếu nghiên cứu này hữu ích cho công việc của bạn, xin vui lòng trích dẫn:</span></p>
+
+            <div class="bibtex-box">
+                <button type="button" class="copy-btn" onclick="copyBibtex()">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="copy-btn-text">Copy BibTeX</span>
+                </button>
+                <pre id="bibtex-code" style="margin: 0; color: inherit; font-family: inherit; font-size: inherit;">@inproceedings{duong2026satnet,
+  title     = {{SAT-Net: Semantic-Aware Adapter Tuning for Joint Thyroid Nodule Segmentation and Malignancy Classification}},
+  author    = {Hung Duong Viet and Nguyen Minh Chau and Hao Pham Duc and Duong Phan Huong and Sang Dinh Viet and Cuong Nguyen Tien},
+  booktitle = {Proceedings of the British Machine Vision Conference (BMVC)},
+  year      = {2026},
+  url       = {https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/00081.pdf},
+}</pre>
+            </div>
+            <p class="small text-muted mt-3 mb-0"><span class="lang-en d-none">This study was funded by the Vietnam Ministry of Science and Technology (grant number KC-4.0-43/19-25).</span><span class="lang-vi">Nghiên cứu được tài trợ bởi Bộ Khoa học và Công nghệ Việt Nam (mã số KC-4.0-43/19-25).</span></p>
         </section>
 
         <!-- Footer -->
